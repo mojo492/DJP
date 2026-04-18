@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Patient</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f4f6f9;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        /* Title */
+        h1 {
+            color: #0056b3;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        /* Card Container */
+        form {
+            background: #ffffff;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            width: 100%;
+            max-width: 420px;
+            transition: transform 0.3s ease;
+        }
+
+        form:hover {
+            transform: translateY(-3px);
+        }
+
+        /* Labels */
+        label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        /* Inputs */
+        input {
+            width: 100%;
+            padding: 0.7rem 0.9rem;
+            margin-bottom: 1.2rem;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            transition: all 0.25s ease;
+            font-size: 0.95rem;
+        }
+
+        input:focus {
+            border-color: #0056b3;
+            outline: none;
+            box-shadow: 0 0 6px rgba(0, 86, 179, 0.25);
+        }
+
+        /* Button */
+        button {
+            width: 100%;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 6px;
+            background: linear-gradient(135deg, #0056b3 0%, #003d82 100%);
+            color: #fff;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 86, 179, 0.3);
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            form {
+                padding: 1.5rem;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Edit Patient</h1>
+    
+    <form method="POST">
+        {% csrf_token %}
+        
+        <label>Name:</label>
+        <input type="text" name="name" value="{{ patient.name }}" required>
+        
+        <label>Phone:</label>
+        <input type="text" name="phone" value="{{ patient.phone }}">
+        
+        {% comment %} <label>Email:</label>
+        <input type="text" name="email" value="{{ patient.email }}">
+         {% endcomment %}
+        <button type="submit">Save changes</button>
+    </form>
+</body>
+</html>

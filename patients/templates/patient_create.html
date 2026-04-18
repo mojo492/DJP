@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Patient - Mojo Hospital</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f8f9fa;
+}
+
+/* Navbar */
+.navbar {
+    background: linear-gradient(135deg, #0056b3 0%, #003d82 100%);
+    padding: 1rem 0;
+}
+
+.navbar-brand {
+    color: #fff !important;
+    font-weight: 700;
+}
+
+.navbar-text {
+    color: #fff;
+    margin-left: auto;
+}
+
+.btn-logout {
+    background: #ff6b6b;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    color: #fff;
+    text-decoration: none;
+}
+
+/* Layout */
+.list-container {
+    padding: 3rem 0;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.page-title {
+    color: #0056b3;
+    font-weight: 800;
+}
+
+.btn-back {
+    background: linear-gradient(135deg, #0056b3 0%, #003d82 100%);
+    color: #fff;
+    padding: 0.6rem 1.2rem;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+/* Card */
+.table-container {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+/* Flex layout */
+.form-flex {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 2rem;
+}
+
+/* Left */
+.form-left {
+    flex: 1;
+}
+
+/* Right */
+.form-right {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Form */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+    display: block;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 0.7rem;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+}
+
+.form-group input:focus {
+    border-color: #0056b3;
+    outline: none;
+    box-shadow: 0 0 5px rgba(0,86,179,0.3);
+}
+
+/* Button */
+.btn-submit {
+    width: 100%;
+    padding: 0.8rem;
+    border: none;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #0056b3 0%, #003d82 100%);
+    color: #fff;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,86,179,0.3);
+}
+
+/* Logo */
+.logo-box {
+    text-align: center;
+    padding: 2rem;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #0056b3, #003d82);
+    color: white;
+    transition: transform 0.2s ease;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.logo-box p {
+    margin-top: 1rem;
+    font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .form-flex {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="container-fluid">
+        <span class="navbar-brand">
+            <i class="fas fa-hospital-user"></i> Mojo Hospital
+        </span>
+        <div class="navbar-text">
+            Welcome, <strong>{{ user.username }}</strong>
+            <a href="/logout" class="btn-logout ms-3">Logout</a>
+        </div>
+    </div>
+</nav>
+
+<!-- Main -->
+<div class="list-container">
+    <div class="container">
+
+        <!-- Header -->
+        <div class="page-header">
+            <h1 class="page-title">
+                <i class="fas fa-user-plus"></i> Create Patient
+            </h1>
+            <a href="/dashboard" class="btn-back">
+                <i class="fas fa-arrow-left"></i> Back
+            </a>
+        </div>
+
+        <!-- Form + Logo -->
+        <div class="table-container">
+            <div class="form-flex">
+
+                <!-- LEFT -->
+                <div class="form-left">
+                    <form method="POST">
+                        {% csrf_token %}
+
+                        <div class="form-group">
+                            <label>Name</label>
+                            <input type="text" name="name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Phone</label>
+                            <input type="text" name="phone" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" name="email" required>
+                        </div>
+
+                        <button type="submit" class="btn-submit">
+                            <i class="fas fa-check"></i> Create Patient
+                        </button>
+                    </form>
+                </div>
+
+                <!-- RIGHT -->
+                <div class="form-right">
+                    <div class="logo-box" id="logoBox">
+                        <i class="fas fa-hospital fa-5x"></i>
+                        <p>Mojo Hospital</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- JS -->
+<script>
+const box = document.getElementById("logoBox");
+
+box.addEventListener("mousemove", (e) => {
+    const rect = box.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+
+    const moveX = (x - rect.width / 2) / 10;
+    const moveY = (y - rect.height / 2) / 10;
+
+    box.style.transform = `translate(${moveX}px, ${moveY}px)`;
+});
+
+box.addEventListener("mouseleave", () => {
+    box.style.transform = "translate(0,0)";
+});
+</script>
+
+</body>
+</html>
