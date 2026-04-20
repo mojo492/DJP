@@ -337,6 +337,9 @@
                 <a href="/dashboard" class="btn-back">
                     <i class="fas fa-arrow-left"></i> Back to Dashboard
                 </a>
+                <a href="/doctors/create" class="btn-back">
+                    Create Doctor <i class="fas fa-arrow-right"></i> 
+                </a>
             </div>
 
             <!-- Table Container -->
@@ -365,10 +368,10 @@
                             </td>
                             <td data-label="Actions">
                                 <div class="action-buttons">
-                                    <a href="/doctors/edit/{{ d.id }}" class="btn-edit">
+                                    <a href="/doctors/{{ d.id }}/edit" class="btn-edit">
                                         <i class="fas fa-edit"></i> Edit
                                     </a>
-                                    <a href="/doctors/delete/{{ d.id }}" class="btn-delete"
+                                    <a href="/doctors/{{ d.id }}/delete" class="btn-delete"
                                         onclick="return confirm('Are you sure?')">
                                         <i class="fas fa-trash"></i> Delete
                                     </a>
