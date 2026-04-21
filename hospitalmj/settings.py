@@ -130,3 +130,9 @@ STATIC_URL = 'static/'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 LOGIN_URL = 'login'
+
+
+
+RESEND_API_KEY = "re_C73KBeWj_PbMT2mMtUkp2qoXoUpTrto17"
+
+GEMINI_API_KEY = "AIzaSyBBTeNDwzCs31qMA6UIvs8O2OfAwOIRC8c" 

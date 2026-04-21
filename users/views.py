@@ -1,6 +1,8 @@
 from django.shortcuts import redirect, render
 from django.contrib.auth.models import User
 from django.contrib.auth import authenticate, login as auth_login, logout as auth_logout 
+import resend
+from django.conf import settings 
 
 def signup(request):
     if request.method == 'POST':
@@ -9,6 +11,16 @@ def signup(request):
         user = User.objects.create_user(
             username=username,
             password=password
+        )
+        resend.api_key = settings.RESEND_API_KEY
+        resend.Emails.send(
+            {
+                'from': 'Mojo-Hospital <onboarding@resend.dev>',
+                'to': 'muhammadabdulhamid492@gmail.com',
+                'subject': 'Hello, Thanks for Signing up.',
+                'text': 'Your account has been created.',
+                'html': f'<h1> Welcome {user.username}</h1><p>Your account has been created successfully.</p>'
+            }
         )
         auth_login(request, user)
         return redirect('/dashboard/')
